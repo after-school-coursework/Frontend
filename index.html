@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>After School Classes</title>
+
+    <!-- Font Awesome: gives us the icons for the lessons (used later) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+    <!-- Vue controls everything inside this div -->
+    <div id="app">
+        <!-- v-text shows the value of "sitename" from the data below -->
+        <h1 v-text="sitename"></h1>
+    </div>
+
+    <script type="module">
+        // take the createApp function out of the Vue library
+        const {createApp} = Vue
+
+        // create the Vue app
+        const afterSchool = createApp({
+            // data() holds the information the page uses
+            data(){
+                return{
+                    // the name of the website, shown in the h1 above
+                    sitename: "After School Classes"
+                }
+            }
+        })
+
+        // connect the Vue app to the div with id="app"
+        afterSchool.mount('#app')
+    </script>
+
+</body>
+</html>
