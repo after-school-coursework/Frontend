@@ -5,18 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>After School Classes</title>
 
-    <!-- Font Awesome: gives us the icons for the lessons (used later) -->
+    <!-- Font Awesome: gives us the icons for the lessons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    
+    <!-- Vue.js 3, loaded from a CDN so we do not need any build tool -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 <body>
 
     <!-- Vue controls everything inside this div -->
     <div id="app">
-        <!-- v-text shows the value of "sitename" from the data below -->
         <h1 v-text="sitename"></h1>
+
+        <!-- Lesson information: v-for repeats this block once for every lesson -->
+        <div v-for="lesson in lessons">
+            <!-- the picture comes from the images folder of our Express server -->
+            <figure>
+                <img v-bind:src="apiUrl + '/images/' + lesson.image" width="200">
+            </figure>
+
+            <!-- the icon name (for example fa-calculator) comes from the database -->
+            <h2><i v-bind:class="'fa-solid ' + lesson.icon"></i> {{lesson.topic}}</h2>
+            <p>Location: {{lesson.location}}</p>
+            <p>Price: £{{lesson.price}}</p>
+            <p>{{lesson.space}} spaces left.</p>
+        </div>
     </div>
 
     <script type="module">
@@ -25,11 +38,31 @@
 
         // create the Vue app
         const afterSchool = createApp({
-            // data() holds the information the page uses
+            // data(): the information the page uses
             data(){
                 return{
-                    // the name of the website, shown in the h1 above
-                    sitename: "After School Classes"
+                    sitename: "After School Classes",
+
+                    // address of our Express server (change it to the Render link later)
+                    apiUrl: "http://localhost:3000",
+
+                    // all the lessons, filled by fetchLessons()
+                    lessons: []
+                }
+            },
+
+            // created() runs once when the page opens
+            created(){
+                this.fetchLessons();
+            },
+
+            // methods: the functions the page can use
+            methods:{
+                // GET /lessons: ask the server for every lesson
+                async fetchLessons(){
+                    const url = this.apiUrl + "/lessons";
+                    let response = await fetch(url);
+                    this.lessons = await response.json();
                 }
             }
         })
