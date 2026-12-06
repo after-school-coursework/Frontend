@@ -7,11 +7,10 @@
 
     <!-- Font Awesome: gives us the icons for the lessons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    ""my css files""
+    
     <link rel="stylesheet" href="style.css">
 
-    <!-- our own CSS file -->
-    <link rel="stylesheet" href="style.css">
+
 
     <!-- Vue.js 3, loaded from a CDN so we do not need any build tool -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
@@ -21,12 +20,27 @@
     <!-- Vue controls everything inside this div -->
     <div id="app">
         <h1 v-text="sitename"></h1>
+                <!-- sort controls: v-model keeps sortBy and sortOrder in sync with the dropdowns -->
+        <div class="sort-bar">
+            Sort by:
+            <select v-model="sortBy">
+                <option value="topic">Subject</option>
+                <option value="location">Location</option>
+                <option value="price">Price</option>
+                <option value="space">Spaces</option>
+            </select>
+
+            <select v-model="sortOrder">
+                <option value="ascending">Ascending</option>
+                <option value="descending">Descending</option>
+            </select>
+        </div>
 
         <!-- the grid that holds all the lesson cards (styled in style.css) -->
         <div class="lesson-list">
 
             <!-- Lesson information: v-for repeats this card once for every lesson -->
-            <div class="lesson-card" v-for="lesson in lessons">
+            <div class="lesson-card" v-for="lesson in sortedlessons">
 
                 <!-- the picture comes from the images folder of our Express server -->
                 <img class="lesson-img"

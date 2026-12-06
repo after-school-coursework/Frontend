@@ -1,8 +1,8 @@
 const {createApp} = Vue
 
-// create the Vue app
 const afterSchool = createApp({
-    
+
+
     data(){
         return{
             sitename: "After School Classes",
@@ -11,11 +11,48 @@ const afterSchool = createApp({
             apiUrl: "http://localhost:3000",
 
             // all the lessons, filled by fetchLessons()
-            lessons: []
+            lessons: [],
+
+            // which attribute to sort by, and in which order
+            sortBy: "topic",
+            sortOrder: "ascending"
         }
     },
 
-    
+    // computed: values that Vue recalculates automatically when something changes
+    computed:{
+        // the lessons in the order chosen by the user
+        sortedLessons: function(){
+            var attribute = this.sortBy;
+            var order = this.sortOrder;
+
+            // compare two lessons: returns 1, -1 or 0
+            function compare(a, b){
+                var first = a[attribute];
+                var second = b[attribute];
+
+                // text is compared in lower case so "art" and "Art" are equal
+                if (typeof first === "string") {
+                    first = first.toLowerCase();
+                    second = second.toLowerCase();
+                }
+
+                var result = 0;
+                if (first > second) result = 1;
+                if (first < second) result = -1;
+
+                // descending order = flip the result
+                if (order === "descending") result = result * -1;
+
+                return result;
+            }
+
+            // slice() makes a copy, so the original lessons list is not changed
+            return this.lessons.slice().sort(compare);
+        }
+    },
+
+    // created() runs once when the page opens
     created(){
         this.fetchLessons();
     },
