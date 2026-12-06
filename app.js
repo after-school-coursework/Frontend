@@ -21,7 +21,13 @@ const afterSchool = createApp({
             cart: [],
 
             // true = lesson page, false = cart page
-            showLessons: true
+            showLessons: true,
+
+            // what the user types in the checkout form
+            order: {
+                name: "",
+                phone: ""
+            }
         }
     },
 
@@ -55,6 +61,21 @@ const afterSchool = createApp({
 
             // slice() makes a copy, so the original lessons list is not changed
             return this.lessons.slice().sort(compare);
+        },
+
+        // the name must be letters only (spaces are allowed between the words)
+        nameValid: function(){
+            return /^[A-Za-z ]+$/.test(this.order.name.trim());
+        },
+
+        // the phone must be numbers only
+        phoneValid: function(){
+            return /^[0-9]+$/.test(this.order.phone);
+        },
+
+        // the Checkout button works only when both are valid
+        checkoutValid: function(){
+            return this.nameValid && this.phoneValid;
         }
     },
 

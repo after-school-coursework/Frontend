@@ -95,6 +95,26 @@ h1 {
     border-bottom: 1px solid #ddd;
 }
 
+/* checkout form */
+.cart-page input {
+    padding: 6px;
+}
+
+.error {
+    color: red;
+    margin: 0;
+}
+
+.checkout-button {
+    margin-top: 15px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.checkout-button:disabled {
+    cursor: not-allowed;
+}
+
 /* the Remove button sits at the right end of the row */
 .cart-item button {
     float: right;

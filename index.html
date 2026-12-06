@@ -85,6 +85,18 @@
                 <!-- Remove: takes this row out of the cart and gives the space back -->
                 <button v-on:click="removeFromCart(index)">Remove</button>
             </div>
+
+            <!-- CHECKOUT: part of the cart page. v-model saves what the user types into "order" -->
+            <h2>Checkout</h2>
+
+            <p>Name: <input v-model="order.name"></p>
+            <p class="error" v-if="order.name !== '' && !nameValid">The name must be letters only.</p>
+
+            <p>Phone: <input v-model="order.phone"></p>
+            <p class="error" v-if="order.phone !== '' && !phoneValid">The phone must be numbers only.</p>
+
+            <!-- always visible, but disabled until the name and the phone are both valid -->
+            <button class="checkout-button" v-bind:disabled="!checkoutValid">Checkout</button>
         </div>
     </div>
 
