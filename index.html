@@ -7,6 +7,11 @@
 
     <!-- Font Awesome: gives us the icons for the lessons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    ""my css files""
+    <link rel="stylesheet" href="style.css">
+
+    <!-- our own CSS file -->
+    <link rel="stylesheet" href="style.css">
 
     <!-- Vue.js 3, loaded from a CDN so we do not need any build tool -->
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
@@ -17,59 +22,30 @@
     <div id="app">
         <h1 v-text="sitename"></h1>
 
-        <!-- Lesson information: v-for repeats this block once for every lesson -->
-        <div v-for="lesson in lessons">
-            <!-- the picture comes from the images folder of our Express server -->
-            <figure>
-                <img v-bind:src="apiUrl + '/images/' + lesson.image" width="200">
-            </figure>
+        <!-- the grid that holds all the lesson cards (styled in style.css) -->
+        <div class="lesson-list">
 
-            <!-- the icon name (for example fa-calculator) comes from the database -->
-            <h2><i v-bind:class="'fa-solid ' + lesson.icon"></i> {{lesson.topic}}</h2>
-            <p>Location: {{lesson.location}}</p>
-            <p>Price: £{{lesson.price}}</p>
-            <p>{{lesson.space}} spaces left.</p>
+            <!-- Lesson information: v-for repeats this card once for every lesson -->
+            <div class="lesson-card" v-for="lesson in lessons">
+
+                <!-- the picture comes from the images folder of our Express server -->
+                <img class="lesson-img"
+                     v-bind:src="apiUrl + '/images/' + lesson.image"
+                     v-bind:alt="lesson.topic">
+
+                <div class="lesson-info">
+                    <!-- the icon name (for example fa-calculator) comes from the database -->
+                    <h2><i v-bind:class="'fa-solid ' + lesson.icon"></i> {{lesson.topic}}</h2>
+                    <p>Location: {{lesson.location}}</p>
+                    <p>Price: £{{lesson.price}}</p>
+                    <p>{{lesson.space}} spaces left.</p>
+                </div>
+            </div>
         </div>
     </div>
 
-    <script type="module">
-        // take the createApp function out of the Vue library
-        const {createApp} = Vue
-
-        // create the Vue app
-        const afterSchool = createApp({
-            // data(): the information the page uses
-            data(){
-                return{
-                    sitename: "After School Classes",
-
-                    // address of our Express server (change it to the Render link later)
-                    apiUrl: "http://localhost:3000",
-
-                    // all the lessons, filled by fetchLessons()
-                    lessons: []
-                }
-            },
-
-            // created() runs once when the page opens
-            created(){
-                this.fetchLessons();
-            },
-
-            // methods: the functions the page can use
-            methods:{
-                // GET /lessons: ask the server for every lesson
-                async fetchLessons(){
-                    const url = this.apiUrl + "/lessons";
-                    let response = await fetch(url);
-                    this.lessons = await response.json();
-                }
-            }
-        })
-
-        // connect the Vue app to the div with id="app"
-        afterSchool.mount('#app')
-    </script>
+    <!-- our Vue code is in its own file -->
+    <script src="app.js"></script>
 
 </body>
 </html>
