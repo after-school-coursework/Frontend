@@ -95,6 +95,12 @@ h1 {
     border-bottom: 1px solid #ddd;
 }
 
+/* the Remove button sits at the right end of the row */
+.cart-item button {
+    float: right;
+    cursor: pointer;
+}
+
 /* the Add to Cart button */
 .lesson-info button {
     margin-top: 10px;

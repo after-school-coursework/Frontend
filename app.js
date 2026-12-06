@@ -78,6 +78,18 @@ const afterSchool = createApp({
             this.cart.push(lesson);
         },
 
+        // Remove: the space goes back to the lesson, and the row leaves the cart
+        removeFromCart(index){
+            var lesson = this.cart[index];
+            lesson.space = lesson.space + 1;
+            this.cart.splice(index, 1);
+
+            // an empty cart has nothing to show, so go back to the lesson page
+            if (this.cart.length === 0) {
+                this.showLessons = true;
+            }
+        },
+
         // Cart button: switch between the lesson page and the cart page
         toggleCart(){
             this.showLessons = !this.showLessons;
