@@ -54,3 +54,13 @@ h1 {
 .lesson-info p {
     margin: 4px 0;
 }
+/* the bar with the two sort dropdowns */
+.sort-bar {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sort-bar select {
+    padding: 5px;
+    margin-left: 5px;
+}
