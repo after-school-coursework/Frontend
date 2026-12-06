@@ -18,7 +18,10 @@ const afterSchool = createApp({
             sortOrder: "ascending",
 
             // the lessons the user added to the cart
-            cart: []
+            cart: [],
+
+            // true = lesson page, false = cart page
+            showLessons: true
         }
     },
 
@@ -73,6 +76,11 @@ const afterSchool = createApp({
         addToCart(lesson){
             lesson.space = lesson.space - 1;
             this.cart.push(lesson);
+        },
+
+        // Cart button: switch between the lesson page and the cart page
+        toggleCart(){
+            this.showLessons = !this.showLessons;
         }
     }
 })

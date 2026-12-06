@@ -65,8 +65,34 @@ h1 {
     margin-left: 5px;
 }
 
-.cart-count {
+/* the cart button under the title */
+.cart-bar {
     text-align: center;
+    margin-bottom: 15px;
+}
+
+.cart-bar button {
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.cart-bar button:disabled {
+    cursor: not-allowed;
+}
+
+/* the cart page */
+.cart-page {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.cart-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
 }
 
 /* the Add to Cart button */

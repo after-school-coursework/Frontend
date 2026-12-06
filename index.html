@@ -21,8 +21,15 @@
     <div id="app">
         <h1 v-text="sitename"></h1>
 
-        <!-- how many lessons are in the cart (the cart button replaces this later) -->
-        <p class="cart-count">Items in cart: {{cart.length}}</p>
+        <!-- Cart button: disabled until a lesson is added; each click switches between the two pages -->
+        <div class="cart-bar">
+            <button v-on:click="toggleCart" v-bind:disabled="cart.length === 0">
+                <i class="fa-solid fa-cart-shopping"></i> Cart ({{cart.length}})
+            </button>
+        </div>
+
+        <!-- LESSON PAGE: v-if shows it only while showLessons is true -->
+        <div v-if="showLessons">
 
         <!-- sort controls: v-model keeps sortBy and sortOrder in sync with the dropdowns -->
         <div class="sort-bar">
@@ -61,6 +68,19 @@
                     <!-- Add to Cart: always visible, but disabled when no space is left -->
                     <button v-on:click="addToCart(lesson)" v-bind:disabled="lesson.space === 0">Add to Cart</button>
                 </div>
+            </div>
+        </div>
+
+        </div>
+
+        <!-- CART PAGE: v-else shows it when the lesson page is hidden -->
+        <div v-else class="cart-page">
+            <h2>Shopping Cart</h2>
+
+            <!-- one row for every space the user added -->
+            <div class="cart-item" v-for="item in cart">
+                <i v-bind:class="'fa-solid ' + item.icon"></i>
+                {{item.topic}} - {{item.location}} - £{{item.price}}
             </div>
         </div>
     </div>
