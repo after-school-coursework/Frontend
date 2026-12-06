@@ -28,6 +28,9 @@
             </button>
         </div>
 
+        <!-- confirmation message after an order is submitted -->
+        <p class="message" v-if="message !== ''">{{message}}</p>
+
         <!-- LESSON PAGE: v-if shows it only while showLessons is true -->
         <div v-if="showLessons">
 
@@ -96,7 +99,7 @@
             <p class="error" v-if="order.phone !== '' && !phoneValid">The phone must be numbers only.</p>
 
             <!-- always visible, but disabled until the name and the phone are both valid -->
-            <button class="checkout-button" v-bind:disabled="!checkoutValid">Checkout</button>
+            <button class="checkout-button" v-on:click="submitOrder" v-bind:disabled="!checkoutValid">Checkout</button>
         </div>
     </div>
 

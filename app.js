@@ -27,7 +27,10 @@ const afterSchool = createApp({
             order: {
                 name: "",
                 phone: ""
-            }
+            },
+
+            // the confirmation message shown after an order is submitted
+            message: ""
         }
     },
 
@@ -97,6 +100,7 @@ const afterSchool = createApp({
         addToCart(lesson){
             lesson.space = lesson.space - 1;
             this.cart.push(lesson);
+            this.message = "";
         },
 
         // Remove: the space goes back to the lesson, and the row leaves the cart
@@ -109,6 +113,65 @@ const afterSchool = createApp({
             if (this.cart.length === 0) {
                 this.showLessons = true;
             }
+        },
+
+        // Checkout button: save the order (POST), then update the spaces (PUT)
+        async submitOrder(){
+            // 1. count how many spaces were chosen for each lesson in the cart
+            var items = [];
+            var lessonsInCart = [];
+
+            for (var i = 0; i < this.cart.length; i++) {
+                var lesson = this.cart[i];
+                var found = false;
+
+                for (var j = 0; j < items.length; j++) {
+                    if (items[j].lessonId === lesson._id) {
+                        items[j].spaces = items[j].spaces + 1;
+                        found = true;
+                    }
+                }
+
+                // the first time we see this lesson: add it to both lists
+                if (found === false) {
+                    items.push({ lessonId: lesson._id, spaces: 1 });
+                    lessonsInCart.push(lesson);
+                }
+            }
+
+            // 2. POST /orders: save the new order
+            var orderBody = {
+                name: this.order.name.trim(),
+                phone: this.order.phone,
+                items: items
+            };
+
+            var postResponse = await fetch(this.apiUrl + "/orders", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(orderBody)
+            });
+
+            if (!postResponse.ok) {
+                this.message = "Sorry, the order could not be submitted.";
+                return;
+            }
+
+            // 3. PUT /lessons/:id: save the new number of spaces of each lesson
+            for (var k = 0; k < lessonsInCart.length; k++) {
+                await fetch(this.apiUrl + "/lessons/" + lessonsInCart[k]._id, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ space: lessonsInCart[k].space })
+                });
+            }
+
+            // 4. show the confirmation, empty the cart and the form, go back to the lessons
+            this.message = "Thank you " + orderBody.name + ", your order has been submitted.";
+            this.cart = [];
+            this.order.name = "";
+            this.order.phone = "";
+            this.showLessons = true;
         },
 
         // Cart button: switch between the lesson page and the cart page

@@ -80,6 +80,13 @@ h1 {
     cursor: not-allowed;
 }
 
+/* the confirmation message */
+.message {
+    text-align: center;
+    color: green;
+    font-weight: bold;
+}
+
 /* the cart page */
 .cart-page {
     max-width: 600px;
