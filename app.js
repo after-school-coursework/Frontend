@@ -15,7 +15,10 @@ const afterSchool = createApp({
 
             // which attribute to sort by, and in which order
             sortBy: "topic",
-            sortOrder: "ascending"
+            sortOrder: "ascending",
+
+            // the lessons the user added to the cart
+            cart: []
         }
     },
 
@@ -64,6 +67,12 @@ const afterSchool = createApp({
             const url = this.apiUrl + "/lessons";
             let response = await fetch(url);
             this.lessons = await response.json();
+        },
+
+        // Add to Cart: one space less, and the lesson goes into the cart
+        addToCart(lesson){
+            lesson.space = lesson.space - 1;
+            this.cart.push(lesson);
         }
     }
 })

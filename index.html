@@ -20,7 +20,11 @@
     <!-- Vue controls everything inside this div -->
     <div id="app">
         <h1 v-text="sitename"></h1>
-                <!-- sort controls: v-model keeps sortBy and sortOrder in sync with the dropdowns -->
+
+        <!-- how many lessons are in the cart (the cart button replaces this later) -->
+        <p class="cart-count">Items in cart: {{cart.length}}</p>
+
+        <!-- sort controls: v-model keeps sortBy and sortOrder in sync with the dropdowns -->
         <div class="sort-bar">
             Sort by:
             <select v-model="sortBy">
@@ -53,6 +57,9 @@
                     <p>Location: {{lesson.location}}</p>
                     <p>Price: £{{lesson.price}}</p>
                     <p>{{lesson.space}} spaces left.</p>
+
+                    <!-- Add to Cart: always visible, but disabled when no space is left -->
+                    <button v-on:click="addToCart(lesson)" v-bind:disabled="lesson.space === 0">Add to Cart</button>
                 </div>
             </div>
         </div>
