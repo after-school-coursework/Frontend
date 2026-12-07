@@ -36,7 +36,16 @@ const afterSchool = createApp({
             searchText: "",
 
             // the ids of the lessons found by the server (null = no search, show every lesson)
-            searchIds: null
+            searchIds: null,
+
+            // all the teachers, filled by fetchTeachers()
+            teachers: [],
+
+            // the teacher chosen in the menu ("" = all teachers)
+            selectedTeacher: "",
+
+            // the ids of the lessons taught by the chosen teacher (null = show every lesson)
+            teacherIds: null
         }
     },
 
@@ -68,11 +77,15 @@ const afterSchool = createApp({
                 return result;
             }
 
-            // keep only the lessons the search found (or every lesson when there is no search)
+            // keep only the lessons the search found and the chosen teacher teaches
+            // (null means "no filter", so every lesson passes)
             var list = [];
             for (var i = 0; i < this.lessons.length; i++) {
                 var lesson = this.lessons[i];
-                if (this.searchIds === null || this.searchIds.includes(lesson._id)) {
+                var passSearch = this.searchIds === null || this.searchIds.includes(lesson._id);
+                var passTeacher = this.teacherIds === null || this.teacherIds.includes(lesson._id);
+
+                if (passSearch && passTeacher) {
                     list.push(lesson);
                 }
             }
@@ -99,6 +112,7 @@ const afterSchool = createApp({
     // created() runs once when the page opens
     created(){
         this.fetchLessons();
+        this.fetchTeachers();
     },
 
     // methods: the functions the page can use
@@ -127,6 +141,32 @@ const afterSchool = createApp({
                 ids.push(found[i]._id);
             }
             this.searchIds = ids;
+        },
+
+        // GET /teachers: ask the server for every teacher (for the menu)
+        async fetchTeachers(){
+            const url = this.apiUrl + "/teachers";
+            let response = await fetch(url);
+            this.teachers = await response.json();
+        },
+
+        // GET /teachers/:id/lessons: the server tells us which lessons this teacher teaches
+        async chooseTeacher(){
+            // "All teachers" = show every lesson again
+            if (this.selectedTeacher === "") {
+                this.teacherIds = null;
+                return;
+            }
+
+            const url = this.apiUrl + "/teachers/" + this.selectedTeacher + "/lessons";
+            let response = await fetch(url);
+            var found = await response.json();
+
+            var ids = [];
+            for (var i = 0; i < found.length; i++) {
+                ids.push(found[i]._id);
+            }
+            this.teacherIds = ids;
         },
 
         // Add to Cart: one space less, and the lesson goes into the cart

@@ -40,8 +40,17 @@
             <input v-model="searchText" v-on:input="searchLessons" placeholder="subject, location, price or spaces">
         </div>
 
-        <!-- shown when the search finds nothing -->
-        <p class="no-result" v-if="searchIds !== null && sortedLessons.length === 0">No lessons found.</p>
+        <!-- teacher menu: choose a teacher to see only the lessons that teacher teaches -->
+        <div class="teacher-bar">
+            Teacher:
+            <select v-model="selectedTeacher" v-on:change="chooseTeacher">
+                <option value="">All teachers</option>
+                <option v-for="teacher in teachers" v-bind:value="teacher._id">{{teacher.firstName}} {{teacher.lastName}}</option>
+            </select>
+        </div>
+
+        <!-- shown when the search or the teacher menu finds nothing -->
+        <p class="no-result" v-if="(searchIds !== null || teacherIds !== null) && sortedLessons.length === 0">No lessons found.</p>
 
         <!-- sort controls: v-model keeps sortBy and sortOrder in sync with the dropdowns -->
         <div class="sort-bar">
