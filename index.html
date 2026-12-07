@@ -34,6 +34,15 @@
         <!-- LESSON PAGE: v-if shows it only while showLessons is true -->
         <div v-if="showLessons">
 
+        <!-- search box: every time the user types, we ask the server (GET /search) -->
+        <div class="search-bar">
+            Search:
+            <input v-model="searchText" v-on:input="searchLessons" placeholder="subject, location, price or spaces">
+        </div>
+
+        <!-- shown when the search finds nothing -->
+        <p class="no-result" v-if="searchIds !== null && sortedLessons.length === 0">No lessons found.</p>
+
         <!-- sort controls: v-model keeps sortBy and sortOrder in sync with the dropdowns -->
         <div class="sort-bar">
             Sort by:

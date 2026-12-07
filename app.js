@@ -30,7 +30,13 @@ const afterSchool = createApp({
             },
 
             // the confirmation message shown after an order is submitted
-            message: ""
+            message: "",
+
+            // what the user types in the search box
+            searchText: "",
+
+            // the ids of the lessons found by the server (null = no search, show every lesson)
+            searchIds: null
         }
     },
 
@@ -62,8 +68,16 @@ const afterSchool = createApp({
                 return result;
             }
 
-            // slice() makes a copy, so the original lessons list is not changed
-            return this.lessons.slice().sort(compare);
+            // keep only the lessons the search found (or every lesson when there is no search)
+            var list = [];
+            for (var i = 0; i < this.lessons.length; i++) {
+                var lesson = this.lessons[i];
+                if (this.searchIds === null || this.searchIds.includes(lesson._id)) {
+                    list.push(lesson);
+                }
+            }
+
+            return list.sort(compare);
         },
 
         // the name must be letters only (spaces are allowed between the words)
@@ -94,6 +108,25 @@ const afterSchool = createApp({
             const url = this.apiUrl + "/lessons";
             let response = await fetch(url);
             this.lessons = await response.json();
+        },
+
+        // GET /search?q=...: the server searches, we keep the ids of the lessons it found
+        async searchLessons(){
+            // an empty search box = show every lesson again
+            if (this.searchText.trim() === "") {
+                this.searchIds = null;
+                return;
+            }
+
+            const url = this.apiUrl + "/search?q=" + encodeURIComponent(this.searchText.trim());
+            let response = await fetch(url);
+            var found = await response.json();
+
+            var ids = [];
+            for (var i = 0; i < found.length; i++) {
+                ids.push(found[i]._id);
+            }
+            this.searchIds = ids;
         },
 
         // Add to Cart: one space less, and the lesson goes into the cart

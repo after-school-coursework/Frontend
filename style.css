@@ -54,6 +54,21 @@ h1 {
 .lesson-info p {
     margin: 4px 0;
 }
+/* the search box */
+.search-bar {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.search-bar input {
+    padding: 6px;
+    width: 250px;
+}
+
+.no-result {
+    text-align: center;
+}
+
 /* the bar with the two sort dropdowns */
 .sort-bar {
     text-align: center;
