@@ -8,7 +8,7 @@ const afterSchool = createApp({
             sitename: "After School Classes",
 
             // address of our Express server (change it to the Render link later)
-            apiUrl: "http://localhost:3000",
+            apiUrl: "https://m01044942-after-school.onrender.com",
 
             // all the lessons, filled by fetchLessons()
             lessons: [],
